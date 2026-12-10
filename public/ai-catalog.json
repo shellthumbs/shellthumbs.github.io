@@ -1,0 +1,8 @@
+{
+  "name": "ShellThumbs",
+  "url": "https://shellthumbs.github.io/",
+  "repository": "https://github.com/ShellThumbs/ShellThumbs",
+  "description": "Open-source native C++23 Windows Shell Extension suite for File Explorer thumbnails and interactive previews across 171+ primary formats and 636 code extensions.",
+  "llms_txt": "https://shellthumbs.github.io/llms.txt",
+  "sitemap": "https://shellthumbs.github.io/sitemap.xml"
+}

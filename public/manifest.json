@@ -1,0 +1,21 @@
+{
+  "name": "ShellThumbs — Fast File Explorer Thumbnails & Previews",
+  "short_name": "ShellThumbs",
+  "description": "Native C++23 Windows Shell Extension providing thumbnail generation and interactive preview pane rendering for 171+ primary formats and 636 code extensions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0e10",
+  "theme_color": "#0d0e10",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

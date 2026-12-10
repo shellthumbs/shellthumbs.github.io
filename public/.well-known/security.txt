@@ -1,0 +1,3 @@
+Contact: https://github.com/ShellThumbs/ShellThumbs/issues
+Preferred-Languages: en
+Canonical: https://shellthumbs.github.io/.well-known/security.txt

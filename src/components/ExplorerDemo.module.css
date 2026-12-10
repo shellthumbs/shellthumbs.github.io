@@ -1,0 +1,788 @@
+/* ──────────────────────────────────────────────────────────
+   Native Windows 11 / WinUI 3 Files App Explorer Mockup
+   ────────────────────────────────────────────────────────── */
+.feWindow {
+  background: #202020;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  color: #e2e2dc;
+  width: 100%;
+}
+
+/* 1. Title bar & Tabs */
+.feTitlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #181818;
+  padding: 0 0 0 10px;
+  height: 40px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+.feTabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+
+.feTab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #202020;
+  border-radius: 6px 6px 0 0;
+  padding: 0 8px 0 12px;
+  height: 34px;
+  min-width: 160px;
+  box-sizing: border-box;
+  font-size: 12px;
+  color: #f4f4f0;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 0;
+  z-index: 3;
+}
+
+.feTabFolderIcon {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.feTabFolderIcon img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
+.feTabLabel {
+  font-weight: 500;
+  font-size: 12px;
+  flex: 1;
+  text-align: left;
+}
+
+.feTabClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a8984;
+  margin-left: auto;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 3px;
+}
+
+.feTabClose img {
+  opacity: 0.7;
+  transition: opacity 0.12s;
+}
+
+.feTabClose:hover img {
+  opacity: 1;
+}
+
+.feTabClose:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.feTabAdd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #8a8984;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 3px;
+  margin-left: 3px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.feTabAdd img {
+  opacity: 0.7;
+  transition: opacity 0.12s;
+}
+
+.feTabAdd:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.feTabAdd:hover img {
+  opacity: 1;
+}
+
+.feWinControls {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  color: #a3a199;
+  height: 100%;
+}
+
+.feWinBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 16px;
+  height: 100%;
+  border-radius: 0;
+  transition: background 0.12s;
+}
+
+.feWinBtn img {
+  opacity: 0.75;
+  transition: opacity 0.12s;
+}
+
+.feWinBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.feWinBtn:hover img {
+  opacity: 1;
+}
+
+.feWinClose:hover {
+  background: #c42b1c !important;
+}
+
+.feWinClose:hover img {
+  opacity: 1;
+  filter: brightness(2);
+}
+
+/* 2. Navigation / Address Bar */
+.feNavBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #202020;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.feNavButtons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.feIconBtn {
+  background: transparent;
+  border: none;
+  color: #d1cfc7;
+  font-size: 13px;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.feIconBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.feIconBtn.disabled {
+  color: #55534d;
+  cursor: default;
+}
+
+.feIconBtn.disabled:hover {
+  background: transparent;
+}
+
+.feAddressBox {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 4px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: #a3a199;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.feAddressBox:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.feAddrIcon {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex: none;
+}
+
+.feCrumbSep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #63615b;
+}
+
+.feCrumbSep img {
+  opacity: 0.6;
+}
+
+.feCrumb {
+  color: #d1cfc7;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 12.5px;
+}
+
+.feCrumb:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.feCrumb.current {
+  font-weight: 500;
+  color: #d1cfc7;
+}
+
+.feCrumbDots {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #8a8984;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  flex: none;
+  line-height: 1;
+}
+
+.crumbDotsSep {
+  display: none;
+}
+
+.feCrumbDots:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.feSearchBox {
+  width: 220px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 4px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  color: #a3a199;
+  box-sizing: border-box;
+  transition: background 0.15s ease;
+}
+
+.feSearchBox:hover,
+.feSearchBox:focus-within {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.feSearchBox input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: #d1cfc7;
+  width: 100%;
+  height: 100%;
+  line-height: 32px;
+  padding: 0;
+}
+
+.feSearchBox input::placeholder {
+  color: #a3a199;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.feSearchIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #c8c6be;
+  pointer-events: none;
+}
+
+.feSearchIcon img {
+  opacity: 0.75;
+}
+
+/* 3. Command Toolbar */
+.feCommandBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px;
+  background: #191919;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  min-height: 40px;
+  box-sizing: border-box;
+}
+
+.feCmdGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.feCmdBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: #d1cfc7;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 400;
+  transition: background 0.12s ease;
+  user-select: none;
+}
+
+.feCmdBtn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.feCmdBtn.primary {
+  color: #ffffff;
+}
+
+.feCmdBtn.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.feCmdChevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+}
+
+.feCmdChevron img {
+  opacity: 0.75;
+}
+
+.feCmdIconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  color: #d1cfc7;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.feCmdIconBtn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.feCmdSep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 6px;
+}
+
+/* 4. Explorer Main Body */
+.feBody {
+  display: flex;
+  height: 560px;
+  background: #191919;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left Sidebar Tree */
+.feSidebar {
+  width: 196px;
+  flex: none;
+  background: #191919;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 8px 6px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: #a3a199;
+  box-sizing: border-box;
+}
+
+.feTreeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.feTreeItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 10px 0 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #d1cfc7;
+  position: relative;
+  box-sizing: border-box;
+  transition: background 0.12s ease;
+}
+
+.feTreeItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.feTreeItem.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.feTreeActivePill {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #4CC2FF;
+}
+
+.feTreeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.feTreeIcon img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
+.feTreeDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 6px 2px;
+}
+
+.feTreeNode {
+  padding-left: 6px !important;
+  gap: 6px;
+}
+
+.feTreeSub {
+  padding-left: 20px !important;
+  gap: 6px;
+}
+
+.feTreeChevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.feTreeChevron img {
+  width: 10px;
+  height: 10px;
+  object-fit: contain;
+  opacity: 0.7;
+  transition: opacity 0.12s ease;
+}
+
+.feTreeItem:hover .feTreeChevron img {
+  opacity: 1;
+}
+
+/* Scrollbars */
+.feContentView,
+.feSidebar,
+.fePreviewPane {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.feContentView::-webkit-scrollbar,
+.feSidebar::-webkit-scrollbar,
+.fePreviewPane::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  background-color: transparent;
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feContentView::-webkit-scrollbar:hover,
+.feSidebar::-webkit-scrollbar:hover,
+.fePreviewPane::-webkit-scrollbar:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.feContentView::-webkit-scrollbar-thumb,
+.feSidebar::-webkit-scrollbar-thumb,
+.fePreviewPane::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-left: 8px solid transparent;
+  border-right: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 6px;
+  min-height: 36px;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feContentView:hover::-webkit-scrollbar-thumb,
+.feSidebar:hover::-webkit-scrollbar-thumb,
+.fePreviewPane:hover::-webkit-scrollbar-thumb,
+.feContentView::-webkit-scrollbar-thumb:hover,
+.feSidebar::-webkit-scrollbar-thumb:hover,
+.fePreviewPane::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+  border-left: 2px solid transparent;
+}
+
+.feContentView::-webkit-scrollbar-thumb:active,
+.feSidebar::-webkit-scrollbar-thumb:active,
+.fePreviewPane::-webkit-scrollbar-thumb:active {
+  background: #4CC2FF;
+}
+
+/* File View Grid */
+.feContentView {
+  flex: 1;
+  padding: 12px 14px;
+  overflow-y: auto;
+  background: #191919;
+}
+
+.feFilesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px 6px;
+}
+
+/* Individual File Item Card */
+.feItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px;
+  border-radius: 5px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background 0.1s ease, border-color 0.1s ease;
+  text-align: center;
+  min-height: 114px;
+  box-sizing: border-box;
+}
+
+.feItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.feItem.selected {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid #4CC2FF;
+  box-shadow: 0 0 0 1px rgba(76, 194, 255, 0.3);
+}
+
+/* Thumbnail container */
+.feItemThumb {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  background: transparent;
+  border: none;
+}
+
+.feItemThumb img {
+  max-width: 72px;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.feItemName {
+  font-size: 11px;
+  color: #e2e2dc;
+  max-width: 80px;
+  line-height: 1.22;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+/* 5. Right Preview Pane */
+.fePreviewPane {
+  width: 320px;
+  flex: none;
+  background: #191919;
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fePreviewPane.closed {
+  width: 0;
+  padding: 0;
+  display: none;
+}
+
+.fePreviewCanvas {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+}
+
+.fePreviewCanvas img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 6. Status Bar */
+.feStatusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 4px 5px 12px;
+  background: #1C1C1C;
+  font-size: 11.5px;
+  color: #d1cfc7;
+}
+
+.feStatusRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.feStatusViewIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #b5b3ab;
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 3px;
+  transition: color 0.1s, background 0.1s;
+}
+
+.feStatusViewIcon.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.feStatusViewIcon img {
+  display: block;
+}
+
+.feMobileContainer {
+  display: none;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .fePreviewPane {
+    display: none !important;
+  }
+
+  .previewToggleBtn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .feWindow {
+    display: none !important;
+  }
+
+  .feMobileContainer {
+    display: block !important;
+    width: 100%;
+    border-radius: var(--radius-surface, 4px);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  .feMobileImg {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+}

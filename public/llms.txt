@@ -1,0 +1,19 @@
+# ShellThumbs
+
+> Native C++23 Windows Shell Extension (`IThumbnailProvider` and `IPreviewHandler`) with a Win32 management app for Windows 10 and Windows 11 File Explorer.
+
+ShellThumbs generates sub-millisecond thumbnails and interactive preview-pane renderings for 171+ primary CAD, 3D, vector, raster, CNC, RAW, font, and document formats, plus 636 developer code and script extensions.
+
+## Pages
+
+- [Home](https://shellthumbs.github.io/): Overview, interactive Explorer demo, and key features.
+- [Supported Formats](https://shellthumbs.github.io/formats): Searchable catalog of all 171+ primary formats and 636 code extensions.
+- [Downloads](https://shellthumbs.github.io/downloads): Windows installer (`ShellThumbsSetup.exe`) and portable executable (`ShellThumbs.exe`).
+- [Privacy Policy](https://shellthumbs.github.io/privacy): Zero-telemetry, local-only processing policy.
+- [Terms of Use](https://shellthumbs.github.io/terms): MIT open-source license and terms.
+
+## Resources
+
+- [GitHub Repository](https://github.com/ShellThumbs/ShellThumbs): Source code, issue tracker, and documentation.
+- [GitHub Releases](https://github.com/ShellThumbs/ShellThumbs/releases): Official release binaries and SHA-256 checksums.
+- [Sitemap](https://shellthumbs.github.io/sitemap.xml): XML sitemap of all public pages.
